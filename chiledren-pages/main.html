@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قسم الأطفال</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(30px);}
+  to { opacity:1; transform: translateY(0);}
+}
+
+@keyframes pulseSoft {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.float { animation: float 3s ease-in-out infinite; }
+.fadeUp { animation: fadeUp 1s ease forwards; }
+.pulseSoft { animation: pulseSoft 2s infinite; }
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-yellow-200 via-amber-100 to-orange-200 text-amber-900 overflow-hidden">
+
+<div class="relative bg-white/90 backdrop-blur-md w-[95%] max-w-2xl p-10 rounded-3xl shadow-2xl text-center fadeUp">
+
+  <!-- شخصيات فوق -->
+  <div class="flex justify-between items-start mb-4">
+
+    <!-- طفل فرعوني -->
+    <img src="../fcf8f5fcb0781969d622158f1e6167fa.png"
+         class="w-[100px] md:w-[190px] float">
+
+    <!-- طفلة فرعونية -->
+    <img src="../ba5515e659ed058c1550845d7d9662b3.png"
+         class="w-[100px] md:w-[190px] float">
+
+  </div>
+
+  <h1 id="title" class="text-3xl md:text-4xl font-bold mb-6 text-amber-700">
+    مرحباً بك يا بطل الحضارة!
+  </h1>
+
+  <p id="desc" class="text-lg md:text-xl mb-8 leading-relaxed">
+    هل أنت مستعد لاكتشاف أسرار الفراعنة والأهرامات بطريقة ممتعة وسهلة؟
+  </p>
+  <button id="startBtn"
+    class="bg-amber-600 hover:bg-amber-700 text-white px-10 py-4 rounded-2xl text-xl transition transform hover:scale-110 shadow-xl pulseSoft">
+    ابدأ المغامرة
+  </button>
+
+  <div class="mt-6">
+    <select id="language"
+      class="w-full mt-4 border border-amber-400 rounded-xl p-2 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 hidden">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const translations = {
+  ar:{
+    title:"مرحباً بك يا بطل الحضارة!",
+    desc:"هل أنت مستعد لاكتشاف أسرار الفراعنة والأهرامات بطريقة ممتعة وسهلة؟",
+    start:"ابدأ المغامرة"
+  },
+  en:{
+    title:"Welcome, Young Explorer!",
+    desc:"Are you ready to discover the secrets of the pharaohs and pyramids in a fun and easy way?",
+    start:"Start Adventure"
+  },
+  fr:{
+    title:"Bienvenue, Jeune Explorateur!",
+    desc:"Es-tu prêt à découvrir les secrets des pharaons et des pyramides de manière amusante et facile?",
+    start:"Commencer l'aventure"
+  }
+};
+
+const languageSelect = document.getElementById("language");
+const title = document.getElementById("title");
+const desc = document.getElementById("desc");
+const startBtn = document.getElementById("startBtn");
+
+function setLanguage(lang){
+  title.textContent = translations[lang].title;
+  desc.textContent = translations[lang].desc;
+  startBtn.textContent = translations[lang].start;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+}
+
+const savedLang = localStorage.getItem("language") || "ar";
+languageSelect.value = savedLang;
+setLanguage(savedLang);
+
+languageSelect.addEventListener("change", function(){
+  const lang = this.value;
+  localStorage.setItem("language", lang);
+  setLanguage(lang);
+});
+
+startBtn.addEventListener("click", function(){
+  window.location.href = "../kids_videos/kids_videos.html";
+});
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل مستخدم جديد</title>
+  <link rel="icon" type="image/png" href="../icon3.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-amber-100 to-yellow-200 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+
+    <!-- عنوان -->
+    <h2 id="registerTitle" class="text-2xl font-bold text-center mb-6">مستخدم جديد</h2>
+
+    <!-- Form -->
+    <form id="registerForm" class="flex flex-col gap-4">
+      <input type="text" id="username" placeholder="اسم المستخدم" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+      <input type="email" id="email" placeholder="البريد الإلكتروني" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+      <input type="password" id="password" placeholder="كلمة المرور" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+
+      <button id="registerBtn" type="submit" class="bg-amber-800 text-white py-2 rounded-lg hover:bg-amber-900 transition">
+        تسجيل
+      </button>
+    </form>
+
+    <!-- Social Login -->
+    <div class="flex flex-col gap-3 mt-4">
+      <button id="googleBtn" class="bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition">تسجيل عبر Google</button>
+      <button id="fbBtn" class="bg-blue-700 text-white py-2 rounded-lg hover:bg-blue-800 transition">تسجيل عبر Facebook</button>
+    </div>
+
+    <!-- Link to Login -->
+    <p id="loginText" class="text-center mt-4">
+      لديك حساب؟ <a href="../log-in_page/log-in_page.html" class="text-amber-700 font-semibold underline">تسجيل الدخول</a>
+    </p>
+
+    <!-- Language -->
+    <div class="flex justify-center mt-6">
+      <select id="language" class="px-4 py-2 rounded-lg border border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-600 hidden">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+
+  </div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  const translations = {
+    ar: {registerTitle:"مستخدم جديد", username:"اسم المستخدم", email:"البريد الإلكتروني", password:"كلمة المرور", registerBtn:"تسجيل", googleBtn:"تسجيل عبر Google", fbBtn:"تسجيل عبر Facebook", loginText:"لديك حساب؟ ", loginLink:"تسجيل الدخول"},
+    en: {registerTitle:"New User", username:"Username", email:"Email", password:"Password", registerBtn:"Register", googleBtn:"Sign in with Google", fbBtn:"Sign in with Facebook", loginText:"Already have an account? ", loginLink:"Login"},
+    fr: {registerTitle:"Nouvel utilisateur", username:"Nom d'utilisateur", email:"Email", password:"Mot de passe", registerBtn:"S'inscrire", googleBtn:"Connexion via Google", fbBtn:"Connexion via Facebook", loginText:"Vous avez déjà un compte ? ", loginLink:"Connexion"}
+  };
+
+  const languageSelect = document.getElementById("language");
+  const savedLang = localStorage.getItem("language") || "ar";
+  languageSelect.value = savedLang;
+  setLanguage(savedLang);
+
+  languageSelect.addEventListener("change", function() {
+    const lang = this.value;
+    localStorage.setItem("language", lang);
+    setLanguage(lang);
+  });
+
+  function setLanguage(lang){
+    document.getElementById("registerTitle").innerText = translations[lang].registerTitle;
+    document.getElementById("username").placeholder = translations[lang].username;
+    document.getElementById("email").placeholder = translations[lang].email;
+    document.getElementById("password").placeholder = translations[lang].password;
+    document.getElementById("registerBtn").innerText = translations[lang].registerBtn;
+    document.getElementById("googleBtn").innerText = translations[lang].googleBtn;
+    document.getElementById("fbBtn").innerText = translations[lang].fbBtn;
+    document.getElementById("loginText").childNodes[0].textContent = translations[lang].loginText;
+    document.querySelector("#loginText a").innerText = translations[lang].loginLink;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    document.title = translations[lang].registerTitle;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const registerForm = document.getElementById("registerForm");
+  registerForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if(users.find(u=> u.username===username || u.email===email)){
+      alert("المستخدم موجود مسبقًا!");
+      return;
+    }
+
+    users.push({username,email,password});
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.");
+    window.location.href = "../log-in_page/log-in_page.html";
+  });
+
+  document.getElementById("googleBtn").addEventListener("click", ()=>alert("تم تسجيل الدخول عبر Google (وهمي)"));
+  document.getElementById("fbBtn").addEventListener("click", ()=>alert("تم تسجيل الدخول عبر Facebook (وهمي)"));
+
+});
+</script>
+
+</body>
+</html>

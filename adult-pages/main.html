@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حضارة مصر </title>
+  <link rel="icon" type="image/png" href="../icon3.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+  background: linear-gradient(to bottom, #fdf6e3, #e0d9b9);
+  font-family:'Papyrus', Arial, sans-serif;
+  color:#3b2e2a;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
+h1,h2{text-align:center;}
+.main-btn{
+  padding:12px 28px;
+  border-radius:12px;
+  font-weight:bold;
+  transition:0.3s;
+}
+.btn-explore{background:#bfa358; color:#3b2e2a;}
+.btn-explore:hover{background:#a88844;}
+.btn-videos{background:#9c8440; color:#fff;}
+.btn-videos:hover{background:#7c6930;}
+.fadeUp{animation:fadeUp 1s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<h1 class="text-4xl mb-6 fadeUp" id="title">مرحبا بكم في حضارة مصر</h1>
+<p class="text-center mb-10 fadeUp text-lg md:text-xl" id="desc" style="max-width:600px;">
+استكشفوا روائع الحضارة المصرية القديمة بأسلوب هادئ وأنيق.
+</p>
+
+<div class="flex flex-col md:flex-row gap-6 fadeUp">
+  <button class="main-btn btn-explore" id="exploreBtn">تعلم</button>
+  <button class="main-btn btn-videos" id="videosBtn">مشاهدة الفيديوهات</button>
+</div>
+
+<!-- Language selector -->
+<select id="language" class="fixed top-4 left-4 p-2 bg-gray-700 text-white rounded-lg hidden">
+  <option value="ar">العربية</option>
+  <option value="en">English</option>
+  <option value="fr">Français</option>
+</select>
+
+<script>
+// --- Buttons functionality ---
+document.getElementById("exploreBtn").addEventListener("click", ()=>{
+  window.location.href="adult_explore.html";
+});
+document.getElementById("videosBtn").addEventListener("click", ()=>{
+  window.location.href="adult_videos.html";
+});
+
+// --- Translations ---
+const translations = {
+ar:{
+title:"مرحبا بكم في حضارة مصر",
+desc:"استكشفوا روائع الحضارة المصرية القديمة بأسلوب هادئ وأنيق.",
+exploreBtn:"تعلم",
+videosBtn:"مشاهدة الفيديوهات"
+},
+en:{
+title:"Welcome to Egyptian Civilization",
+desc:"Discover the wonders of Ancient Egyptian Civilization in a calm and elegant way.",
+exploreBtn:"Learn",
+videosBtn:"Watch Videos"
+},
+fr:{
+title:"Bienvenue dans la Civilisation Égyptienne",
+desc:"Découvrez les merveilles de la civilisation égyptienne antique de manière calme et élégante.",
+exploreBtn:"apprendre",
+videosBtn:"Regarder les vidéos"
+}
+};
+
+const languageSelect=document.getElementById("language");
+languageSelect.value=localStorage.getItem("language") || "ar";
+
+function setLanguage(lang){
+  localStorage.setItem("language", lang);
+  document.getElementById("title").textContent = translations[lang].title;
+  document.getElementById("desc").textContent = translations[lang].desc;
+  document.getElementById("exploreBtn").textContent = translations[lang].exploreBtn;
+  document.getElementById("videosBtn").textContent = translations[lang].videosBtn;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang==="ar")?"rtl":"ltr";
+}
+
+// Initialize
+setLanguage(languageSelect.value);
+languageSelect.addEventListener("change", ()=>{
+  setLanguage(languageSelect.value);
+});
+</script>
+
+</body>
+</html>

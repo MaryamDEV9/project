@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصفحة الرئيسية</title>
+    <link rel="icon" type="image/png" href="../icon3.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-amber-100 to-yellow-200 min-h-screen flex flex-col items-center justify-center p-4">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center w-full max-w-6xl mb-12">
+    <h1 id="siteTitle" class="text-2xl font-bold">حضارة مصر</h1>
+
+    <!-- Language -->
+    <select id="language" class="px-4 py-2 rounded-lg border border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-600 hidden">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex flex-col items-center text-center gap-6 w-full max-w-xl px-4">
+
+    <h2 id="welcomeTitle" class="text-4xl md:text-5xl font-bold">
+      مرحبًا بك!
+    </h2>
+
+    <p id="welcomeDesc" class="text-lg md:text-xl">
+      استكشف الحضارة المصرية القديمة معنا.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-col gap-4 w-full mt-6">
+      <a href="../choose/choose.html" id="learnBtn" class="bg-amber-800 text-white py-3 rounded-xl text-lg hover:bg-amber-900 transition focus:outline-none focus:ring-4 focus:ring-amber-400">
+        تعلم عن الحضارة
+      <a>
+      <a href="../tour-guide/tour-guide.html" id="guideBtn" class="bg-amber-600 text-white py-3 rounded-xl text-lg hover:bg-amber-700 transition focus:outline-none focus:ring-4 focus:ring-amber-400">
+        مرشد سياحي
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    // الترجمات
+    const translations = {
+      ar: {
+        siteTitle: "حضارة مصر",
+        welcomeTitle: "مرحبًا بك!",
+        welcomeDesc: "استكشف الحضارة المصرية القديمة معنا.",
+        learnBtn: "تعلم عن الحضارة",
+        guideBtn: "مرشد سياحي"
+      },
+      en: {
+        siteTitle: "Egyptian Civilization",
+        welcomeTitle: "Welcome!",
+        welcomeDesc: "Discover Ancient Egyptian Civilization with us.",
+        learnBtn: "Learn about Civilization",
+        guideBtn: "Tour Guide"
+      },
+      fr: {
+        siteTitle: "Civilisation Égyptienne",
+        welcomeTitle: "Bienvenue!",
+        welcomeDesc: "Découvrez la civilisation égyptienne antique avec nous.",
+        learnBtn: "Apprendre sur la civilisation",
+        guideBtn: "Guide touristique"
+      }
+    };
+
+    // قراءة اللغة المحفوظة
+    const languageSelect = document.getElementById("language");
+    const savedLang = localStorage.getItem("language") || "ar";
+    languageSelect.value = savedLang;
+    setLanguage(savedLang);
+
+    languageSelect.addEventListener("change", function(){
+      const lang = this.value;
+      localStorage.setItem("language", lang);
+      setLanguage(lang);
+    });
+
+    function setLanguage(lang){
+      document.getElementById("siteTitle").innerText = translations[lang].siteTitle;
+      document.getElementById("welcomeTitle").innerText = translations[lang].welcomeTitle;
+      document.getElementById("welcomeDesc").innerText = translations[lang].welcomeDesc;
+      document.getElementById("learnBtn").innerText = translations[lang].learnBtn;
+      document.getElementById("guideBtn").innerText = translations[lang].guideBtn;
+
+      if(lang === "ar"){
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+      } else {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = "ltr";
+      }
+    }
+
+    // جلب اسم المستخدم من LocalStorage
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const currentUser = users[users.length - 1]; // آخر مستخدم سجل أو سجل الدخول
+    if(currentUser && currentUser.username){
+      const welcomeTitle = document.getElementById("welcomeTitle");
+      welcomeTitle.innerText = `${translations[savedLang].welcomeTitle} ${currentUser.username}!`;
+    }
+
+    // أزرار توجيه (مثال)
+    document.getElementById("learnBtn").addEventListener("click", () => {
+      // window.location.href = "learn.html";
+    });
+    document.getElementById("guideBtn").addEventListener("click", () => {
+       window.location.href = "../tour-guide/tour-guide.html";
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قسم المراهقين</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* أنيميشن لطيف */
+@keyframes fadeUp { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+.fadeUp { animation: fadeUp 1s ease forwards; }
+
+@keyframes glow { 0%,100%{box-shadow:0 0 8px #FFD700;} 50%{box-shadow:0 0 20px #FFD700;} }
+.glowHover:hover { animation: glow 2s infinite; }
+
+body { background: linear-gradient(to bottom, #1f1f2e, #ffbb33); color:#fff; font-family: Arial,sans-serif; }
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+<!-- Main Card -->
+<div class="relative w-[95%] max-w-3xl p-10 bg-gray-900/90 backdrop-blur-md rounded-3xl shadow-2xl fadeUp">
+
+  <h1 id="title" class="text-4xl md:text-5xl font-bold mb-6 text-yellow-400 tracking-wide">
+    مرحباً بك في مغامرة المراهقين!
+  </h1>
+
+  <p id="desc" class="text-lg md:text-xl mb-8 leading-relaxed">
+    استعد لتحديات ممتعة وأسرار الحضارة المصرية القديمة بطريقة تفاعلية وشيقة!
+  </p>
+
+  <!-- Cards لتقديم المغامرات -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <a href="adventure.html" class="bg-yellow-800/70 p-6 rounded-2xl shadow-lg transform transition hover:scale-105 glowHover cursor-pointer">
+      <h2 id="card1Title" class="text-2xl font-semibold mb-2">مغامرات الأهرامات</h2>
+      <p id="card1Desc">استكشف أسرار الأهرامات وحل الألغاز الفرعونية.</p>
+    </a>
+    <a href="games.html" class="bg-yellow-800/70 p-6 rounded-2xl shadow-lg transform transition hover:scale-105 glowHover cursor-pointer">
+      <h2 id="card2Title" class="text-2xl font-semibold mb-2">ألعاب الفراعنة الذكية</h2>
+      <p id="card2Desc">اختبر ذكاءك ومهارتك مع تحديات الألعاب التعليمية.</p>
+    </a>
+  </div>
+
+  <!-- زر الانتقال -->
+  <button id="startBtn" class="bg-yellow-600 hover:bg-yellow-500 text-gray-900 font-bold px-10 py-4 rounded-2xl text-xl transition transform hover:scale-110 shadow-lg">
+    ابدأ المغامرة
+  </button>
+
+  <!-- اختيار اللغة -->
+  <div class="mt-6">
+    <select id="language" class="w-full mt-4 border border-yellow-500 rounded-xl p-2 bg-gray-800 text-yellow-100 focus:outline-none focus:ring-2 focus:ring-yellow-400 hidden">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+
+</div>
+
+<script>
+// --- الترجمة ---
+const translations = {
+  ar:{
+    title:"مرحباً بك في مغامرة المراهقين!",
+    desc:"استعد لتحديات ممتعة وأسرار الحضارة المصرية القديمة بطريقة تفاعلية وشيقة!",
+    start:"ابدأ المغامرة",
+    card1Title:"مغامرات الأهرامات",
+    card1Desc:"استكشف أسرار الأهرامات وحل الألغاز الفرعونية.",
+    card2Title:"ألعاب الفراعنة الذكية",
+    card2Desc:"اختبر ذكاءك ومهارتك مع تحديات الألعاب التعليمية."
+  },
+  en:{
+    title:"Welcome to Teen Adventure!",
+    desc:"Get ready for fun challenges and secrets of Ancient Egyptian Civilization in an interactive way!",
+    start:"Start Adventure",
+    card1Title:"Pyramids Adventure",
+    card1Desc:"Explore the pyramids and solve pharaoh puzzles.",
+    card2Title:"Pharaoh Smart Games",
+    card2Desc:"Test your skills with fun educational challenges."
+  },
+  fr:{
+    title:"Bienvenue dans l'Aventure des Adolescents!",
+    desc:"Prépare-toi pour des défis amusants et les secrets de la civilisation égyptienne ancienne de manière interactive!",
+    start:"Commencer l'aventure",
+    card1Title:"Aventure Pyramides",
+    card1Desc:"Explore les pyramides et résous les énigmes des pharaons.",
+    card2Title:"Jeux intelligents des pharaons",
+    card2Desc:"Teste tes compétences avec des défis éducatifs amusants."
+  }
+};
+
+// --- تهيئة اللغة ---
+const languageSelect = document.getElementById("language");
+const savedLang = localStorage.getItem("language") || "ar";
+languageSelect.value = savedLang;
+
+// --- دالة تغيير اللغة ---
+function setLanguage(lang){
+  document.getElementById("title").textContent = translations[lang].title;
+  document.getElementById("desc").textContent = translations[lang].desc;
+  document.getElementById("startBtn").textContent = translations[lang].start;
+  document.getElementById("card1Title").textContent = translations[lang].card1Title;
+  document.getElementById("card1Desc").textContent = translations[lang].card1Desc;
+  document.getElementById("card2Title").textContent = translations[lang].card2Title;
+  document.getElementById("card2Desc").textContent = translations[lang].card2Desc;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang==="ar")?"rtl":"ltr";
+}
+
+setLanguage(savedLang);
+
+// --- تغيير اللغة عند الاختيار ---
+languageSelect.addEventListener("change", ()=>{
+  const lang = languageSelect.value;
+  localStorage.setItem("language", lang);
+  setLanguage(lang);
+});
+
+// --- زر الانتقال ---
+document.getElementById("startBtn").addEventListener("click", ()=>{
+  window.location.href = "../teen_games/teen_games.html"; // رابط صفحة الألعاب
+});
+</script>
+
+</body>
+</html>

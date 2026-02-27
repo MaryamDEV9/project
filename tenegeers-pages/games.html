@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ألعاب المراهقين</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+  background: linear-gradient(to bottom, #1f1f2e, #ffbb33);
+  font-family: Arial,sans-serif;
+  color:#fff;
+}
+h1,h2{text-align:center;}
+section{margin-bottom:50px;}
+.card{background:rgba(0,0,0,0.6);padding:20px;border-radius:15px;box-shadow:0 0 15px #ffd700;transition:transform 0.3s;}
+.card:hover{transform:scale(1.05);}
+#memoryBoard, #quizButtons, #clickGame { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.memoryTile, #clickGame button { width:80px;height:80px; background:#ffd700; color:#000; font-weight:bold; display:flex; align-items:center; justify-content:center; border-radius:10px; cursor:pointer; transition:transform 0.2s;}
+.memoryTile:hover, #clickGame button:hover{transform:scale(1.1);}
+.fadeUp{animation:fadeUp 1s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+
+<body class="p-6 flex flex-col items-center">
+
+<h1 class="text-4xl mb-6 fadeUp" id="title">مرحباً بك في قسم الألعاب!</h1>
+<p class="text-center mb-10 fadeUp" id="desc">اختر اللعبة واستمتع بالمغامرة!</p>
+
+<!-- لعبة 1: Quiz -->
+<section class="card fadeUp">
+  <h2 class="text-2xl mb-4" id="quizTitle">اختبار المعرفة الفرعونية</h2>
+  <p id="quizQuestion">ما اسم أشهر أهرامات الجيزة؟</p>
+  <div id="quizButtons" class="mt-2 flex flex-col gap-2">
+    <button data-answer="wrong" onclick="checkAnswer(this)" id="quizBtn1">هرم الأقصر</button>
+    <button data-answer="wrong" onclick="checkAnswer(this)" id="quizBtn2">هرم سقارة</button>
+    <button data-answer="correct" onclick="checkAnswer(this)" id="quizBtn3">الهرم الأكبر</button>
+  </div>
+</section>
+
+<!-- لعبة 2: Memory -->
+<section class="card fadeUp">
+  <h2 class="text-2xl mb-4" id="memoryTitle">لعبة الذاكرة الفرعونية</h2>
+  <p id="memoryDesc">حاول مطابقة الرموز المتشابهة!</p>
+  <div id="memoryBoard"></div>
+  <button onclick="startMemory()" class="mt-2 bg-yellow-600 text-gray-900 px-4 py-2 rounded-lg" id="memoryRestartBtn">إعادة اللعب</button>
+</section>
+
+<!-- لعبة 3: Click Challenge -->
+<section class="card fadeUp">
+  <h2 class="text-2xl mb-4" id="clickTitle">تحدي النقر السريع</h2>
+  <p id="clickDesc">اضغط على الرموز قبل أن تختفي!</p>
+  <div id="clickGame"></div>
+  <button onclick="startClickGame()" class="mt-2 bg-yellow-600 text-gray-900 px-4 py-2 rounded-lg" id="clickStartBtn">ابدأ اللعبة</button>
+</section>
+
+<!-- اختيار اللغة -->
+<select id="language" class="fixed top-4 left-4 p-2 bg-gray-800 text-yellow-100 rounded-lg hidden">
+  <option value="ar">العربية</option>
+  <option value="en">English</option>
+  <option value="fr">Français</option>
+</select>
+
+<script>
+// --- Quiz Game ---
+function checkAnswer(btn){
+  const correct = btn.dataset.answer === "correct";
+  const lang = localStorage.getItem("language") || "ar";
+  const msgs = {ar:["حاول مرة أخرى!","إجابة صحيحة!"], en:["Try again!","Correct answer!"], fr:["Réessaie!","Bonne réponse!"]};
+  alert(correct ? msgs[lang][1] : msgs[lang][0]);
+}
+
+// --- Memory Game ---
+const memorySymbols = ["☥","𓂀","𓆣","𓆑","𓎛","☥","𓂀","𓆣","𓆑","𓎛"];
+let memoryFirst = null;
+let memoryLock = false;
+
+function startMemory(){
+  const board = document.getElementById("memoryBoard");
+  board.innerHTML="";
+  memoryFirst=null;
+  memoryLock=false;
+  let shuffled = memorySymbols.sort(()=>0.5-Math.random());
+  shuffled.forEach(sym=>{
+    const tile = document.createElement("div");
+    tile.className="memoryTile";
+    tile.textContent="❓";
+    tile.dataset.symbol=sym;
+    tile.onclick = function(){
+      if(memoryLock || tile.textContent!=="❓") return;
+      tile.textContent = sym;
+      if(!memoryFirst) { memoryFirst = tile; return; }
+      if(memoryFirst.dataset.symbol === tile.dataset.symbol) { memoryFirst = null; }
+      else { memoryLock=true; setTimeout(()=>{ memoryFirst.textContent="❓"; tile.textContent="❓"; memoryFirst=null; memoryLock=false; },500);}
+    }
+    board.appendChild(tile);
+  });
+}
+startMemory();
+
+// --- Click Challenge ---
+function startClickGame(){
+  const container = document.getElementById("clickGame");
+  container.innerHTML="";
+  for(let i=0;i<5;i++){
+    const btn = document.createElement("button");
+    btn.textContent="𓂀";
+    btn.onclick = ()=>{ 
+      const lang = localStorage.getItem("language") || "ar";
+      const msgs = {ar:"نقرة ناجحة!", en:"Successful click!", fr:"Clic réussi!"};
+      alert(msgs[lang]); 
+      btn.remove();
+    }
+    container.appendChild(btn);
+    setTimeout(()=>{ btn.remove(); }, 2000 + i*500);
+  }
+}
+
+// --- Translations ---
+const translations = {
+  ar:{
+    title:"مرحباً بك في قسم الألعاب!",
+    desc:"اختر اللعبة واستمتع بالمغامرة!",
+    quizTitle:"اختبار المعرفة الفرعونية",
+    quizQuestion:"ما اسم أشهر أهرامات الجيزة؟",
+    quizBtn1:"هرم الأقصر",
+    quizBtn2:"هرم سقارة",
+    quizBtn3:"الهرم الأكبر",
+    memoryTitle:"لعبة الذاكرة الفرعونية",
+    memoryDesc:"حاول مطابقة الرموز المتشابهة!",
+    memoryRestartBtn:"إعادة اللعب",
+    clickTitle:"تحدي النقر السريع",
+    clickDesc:"اضغط على الرموز قبل أن تختفي!",
+    clickStartBtn:"ابدأ اللعبة"
+  },
+  en:{
+    title:"Welcome to Games!",
+    desc:"Choose a game and have fun!",
+    quizTitle:"Pharaoh Quiz",
+    quizQuestion:"What is the most famous pyramid in Giza?",
+    quizBtn1:"Luxor Pyramid",
+    quizBtn2:"Saqqara Pyramid",
+    quizBtn3:"The Great Pyramid",
+    memoryTitle:"Pharaoh Memory Game",
+    memoryDesc:"Try to match the symbols!",
+    memoryRestartBtn:"Restart",
+    clickTitle:"Click Challenge",
+    clickDesc:"Click the symbols before they disappear!",
+    clickStartBtn:"Start Game"
+  },
+  fr:{
+    title:"Bienvenue dans les Jeux!",
+    desc:"Choisis un jeu et amuse-toi!",
+    quizTitle:"Quiz des Pharaons",
+    quizQuestion:"Quel est le pyramide la plus célèbre à Gizeh?",
+    quizBtn1:"Pyramide de Louxor",
+    quizBtn2:"Pyramide de Saqqarah",
+    quizBtn3:"La Grande Pyramide",
+    memoryTitle:"Jeu de Mémoire des Pharaons",
+    memoryDesc:"Essaie de faire correspondre les symboles!",
+    memoryRestartBtn:"Recommencer",
+    clickTitle:"Défi Click",
+    clickDesc:"Clique sur les symboles avant qu'ils disparaissent!",
+    clickStartBtn:"Commencer"
+  }
+};
+
+const languageSelect = document.getElementById("language");
+languageSelect.value = localStorage.getItem("language") || "ar";
+
+function setLanguage(lang){
+  localStorage.setItem("language", lang);
+  document.getElementById("title").textContent = translations[lang].title;
+  document.getElementById("desc").textContent = translations[lang].desc;
+
+  document.getElementById("quizTitle").textContent = translations[lang].quizTitle;
+  document.getElementById("quizQuestion").textContent = translations[lang].quizQuestion;
+  document.getElementById("quizBtn1").textContent = translations[lang].quizBtn1;
+  document.getElementById("quizBtn2").textContent = translations[lang].quizBtn2;
+  document.getElementById("quizBtn3").textContent = translations[lang].quizBtn3;
+
+  document.getElementById("memoryTitle").textContent = translations[lang].memoryTitle;
+  document.getElementById("memoryDesc").textContent = translations[lang].memoryDesc;
+  document.getElementById("memoryRestartBtn").textContent = translations[lang].memoryRestartBtn;
+
+  document.getElementById("clickTitle").textContent = translations[lang].clickTitle;
+  document.getElementById("clickDesc").textContent = translations[lang].clickDesc;
+  document.getElementById("clickStartBtn").textContent = translations[lang].clickStartBtn;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang==="ar")?"rtl":"ltr";
+}
+
+setLanguage(languageSelect.value);
+languageSelect.addEventListener("change", ()=>{
+  setLanguage(languageSelect.value);
+});
+</script>
+
+</body>
+</html>

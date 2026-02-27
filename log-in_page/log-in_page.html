@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول</title>
+  <link rel="icon" type="image/png" href="../icon3.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-amber-100 to-yellow-200 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+
+    <!-- عنوان -->
+    <h2 id="loginTitle" class="text-2xl font-bold text-center mb-6">تسجيل الدخول</h2>
+
+    <!-- Form -->
+    <form id="loginForm" class="flex flex-col gap-4">
+      <input type="text" id="username" placeholder="اسم المستخدم" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+      <input type="password" id="password" placeholder="كلمة المرور" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+
+      <button type="submit" class="bg-amber-800 text-white py-2 rounded-lg hover:bg-amber-900 transition">تسجيل الدخول</button>
+    </form>
+
+    <!-- Link to Register -->
+    <p id="registerText" class="text-center mt-4">
+      مستخدم جديد؟ <a id="registerBtn" href="#" class="text-amber-700 font-semibold underline">سجل هنا</a>
+    </p>
+
+    <!-- Language -->
+    <div class="flex justify-center mt-6 hidden">
+      <select id="language" class="px-4 py-2 rounded-lg border border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-600">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+
+  </div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  const translations = {
+    ar:{loginTitle:"تسجيل الدخول", username:"اسم المستخدم", password:"كلمة المرور", loginBtn:"تسجيل الدخول", registerText:"مستخدم جديد؟ ", registerBtn:"سجل هنا"},
+    en:{loginTitle:"Login", username:"Username", password:"Password", loginBtn:"Login", registerText:"New user? ", registerBtn:"Register here"},
+    fr:{loginTitle:"Connexion", username:"Nom d'utilisateur", password:"Mot de passe", loginBtn:"Connexion", registerText:"Nouvel utilisateur ? ", registerBtn:"Inscrivez-vous ici"}
+  };
+
+  const languageSelect = document.getElementById("language");
+  const savedLang = localStorage.getItem("language") || "ar";
+  languageSelect.value = savedLang;
+  setLanguage(savedLang);
+
+  languageSelect.addEventListener("change", function(){
+    const lang = this.value;
+    localStorage.setItem("language", lang);
+    setLanguage(lang);
+  });
+
+  function setLanguage(lang){
+    document.getElementById("loginTitle").innerText = translations[lang].loginTitle;
+    document.getElementById("username").placeholder = translations[lang].username;
+    document.getElementById("password").placeholder = translations[lang].password;
+    document.querySelector("#loginForm button").innerText = translations[lang].loginBtn;
+    document.getElementById("registerText").childNodes[0].textContent = translations[lang].registerText;
+    document.querySelector("#registerText a").innerText = translations[lang].registerBtn;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang==="ar")?"rtl":"ltr";
+    document.title = translations[lang].loginTitle;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const loginForm = document.getElementById("loginForm");
+  loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    const user = users.find(u => u.username===username && u.password===password);
+    if(user){
+      localStorage.setItem("currentUser", JSON.stringify(user));
+      window.location.href = "../home_page/home.html";
+    } else {
+      alert("اسم المستخدم أو كلمة المرور غير صحيحة");
+    }
+  });
+
+  document.getElementById("registerBtn").addEventListener("click", function(){
+    window.location.href = "../registar_page/registar.html";
+  });
+
+});
+</script>
+
+</body>
+</html>

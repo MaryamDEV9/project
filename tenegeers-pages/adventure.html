@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مغامرات الأهرامات</title>
+  <link rel="icon" type="image/png" href="../icon3.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { background: linear-gradient(to bottom, #1f1f2e, #ffd700); font-family: Arial,sans-serif; color:#fff; }
+h1,h2{text-align:center;}
+.card{background:rgba(0,0,0,0.6);padding:20px;margin-bottom:30px;border-radius:15px;box-shadow:0 0 20px #ffd700;transition:transform 0.3s;}
+.card:hover{transform:scale(1.02);}
+#mapPoints button, .memoryTile, .clickTile, #puzzleOptions button, #quizButtons button{
+  cursor:pointer; border-radius:10px; padding:10px; font-weight:bold; transition:0.2s;
+}
+.memoryTile:hover, .clickTile:hover, #puzzleOptions button:hover, #quizButtons button:hover{transform:scale(1.1);}
+.fadeUp{animation:fadeUp 1s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body class="p-6 flex flex-col items-center">
+
+<h1 class="text-4xl mb-6 fadeUp" id="title">مغامرات الأهرامات</h1>
+<p class="text-center mb-10 fadeUp" id="desc">استعد لاكتشاف أسرار الأهرامات بطريقة ممتعة!</p>
+
+<!-- Puzzle -->
+<section class="card fadeUp">
+<h2 class="text-2xl mb-4" id="puzzleTitle">تحدي الألغاز</h2>
+<p id="puzzleQuestion">أي رمز يفتح الباب الفرعوني؟</p>
+<div id="puzzleOptions" class="flex flex-wrap gap-2 justify-center mb-2">
+  <button data-answer="wrong" onclick="checkPuzzle(this)" id="puzzleBtn1">☥</button>
+  <button data-answer="wrong" onclick="checkPuzzle(this)" id="puzzleBtn2">𓂀</button>
+  <button data-answer="correct" onclick="checkPuzzle(this)" id="puzzleBtn3">𓆣</button>
+</div>
+</section>
+
+<!-- Adventure Map -->
+<section class="card fadeUp">
+<h2 class="text-2xl mb-4" id="mapTitle">خريطة الأهرامات</h2>
+<p id="mapDesc">انقر على النقاط لاكتشاف معلومات عن الأهرامات!</p>
+<div id="mapPoints" class="flex flex-wrap gap-4 justify-center mb-2">
+  <button data-info="الهرم الأكبر: أطول هرم في مصر." onclick="showMapInfo(this)">📍</button>
+  <button data-info="هرم خفرع: يحتوي على تمثال أبو الهول." onclick="showMapInfo(this)">📍</button>
+  <button data-info="هرم منقرع: أحد الأهرامات الثلاثة الشهيرة." onclick="showMapInfo(this)">📍</button>
+</div>
+<p id="mapInfo" class="mt-2 text-center"></p>
+</section>
+
+<!-- Mini Game -->
+<section class="card fadeUp">
+<h2 class="text-2xl mb-4" id="miniTitle">لعبة الذاكرة</h2>
+<p id="miniDesc">حاول مطابقة الرموز الفرعونية!</p>
+<div id="memoryBoard" class="flex flex-wrap justify-center gap-2 mb-2"></div>
+<button onclick="startMemory()" class="mt-2 bg-yellow-600 text-gray-900 px-4 py-2 rounded-lg" id="memoryRestartBtn">إعادة اللعب</button>
+</section>
+
+<!-- Quiz -->
+<section class="card fadeUp">
+<h2 class="text-2xl mb-4" id="quizTitle">اختبار المغامرة</h2>
+<p id="quizQuestion">ما اسم أشهر هرم في الجيزة؟</p>
+<div id="quizButtons" class="flex flex-col gap-2 justify-center mb-2">
+  <button data-answer="wrong" onclick="checkQuiz(this)" id="quizBtn1">هرم الأقصر</button>
+  <button data-answer="wrong" onclick="checkQuiz(this)" id="quizBtn2">هرم سقارة</button>
+  <button data-answer="correct" onclick="checkQuiz(this)" id="quizBtn3">الهرم الأكبر</button>
+</div>
+</section>
+
+<!-- Language selector -->
+<select id="language" class="fixed top-4 left-4 p-2 bg-gray-800 text-yellow-100 rounded-lg hidden">
+  <option value="ar">العربية</option>
+  <option value="en">English</option>
+  <option value="fr">Français</option>
+</select>
+
+<script>
+// --- Puzzle ---
+function checkPuzzle(btn){
+  const lang = localStorage.getItem("language") || "ar";
+  const msgs = {ar:["حاول مرة أخرى!","إجابة صحيحة!"], en:["Try again!","Correct answer!"], fr:["Réessaie!","Bonne réponse!"]};
+  const correct = btn.dataset.answer==="correct";
+  alert(correct? msgs[lang][1]: msgs[lang][0]);
+}
+
+// --- Adventure Map ---
+function showMapInfo(btn){
+  document.getElementById("mapInfo").textContent = btn.dataset.info;
+}
+
+// --- Memory Game ---
+const memorySymbols = ["☥","𓂀","𓆣","𓆑","𓎛","☥","𓂀","𓆣","𓆑","𓎛"];
+let memoryFirst=null, memoryLock=false;
+function startMemory(){
+  const board=document.getElementById("memoryBoard");
+  board.innerHTML=""; memoryFirst=null; memoryLock=false;
+  let shuffled=memorySymbols.sort(()=>0.5-Math.random());
+  shuffled.forEach(sym=>{
+    const tile=document.createElement("div");
+    tile.className="memoryTile"; tile.textContent="❓"; tile.dataset.symbol=sym;
+    tile.onclick=function(){
+      if(memoryLock || tile.textContent!=="❓") return;
+      tile.textContent=sym;
+      if(!memoryFirst) { memoryFirst=tile; return; }
+      if(memoryFirst.dataset.symbol===tile.dataset.symbol){memoryFirst=null;}
+      else{memoryLock=true; setTimeout(()=>{memoryFirst.textContent="❓"; tile.textContent="❓"; memoryFirst=null; memoryLock=false;},500);}
+    }
+    board.appendChild(tile);
+  });
+}
+startMemory();
+
+// --- Quiz ---
+function checkQuiz(btn){
+  const correct = btn.dataset.answer==="correct";
+  const lang = localStorage.getItem("language") || "ar";
+  const msgs = {ar:["حاول مرة أخرى!","إجابة صحيحة!"], en:["Try again!","Correct answer!"], fr:["Réessaie!","Bonne réponse!"]};
+  alert(correct? msgs[lang][1]: msgs[lang][0]);
+}
+
+// --- Translations ---
+const translations = {
+ar:{
+title:"مغامرات الأهرامات",
+desc:"استعد لاكتشاف أسرار الأهرامات بطريقة ممتعة!",
+puzzleTitle:"تحدي الألغاز",
+puzzleQuestion:"أي رمز يفتح الباب الفرعوني؟",
+puzzleBtn1:"☥", puzzleBtn2:"𓂀", puzzleBtn3:"𓆣",
+mapTitle:"خريطة الأهرامات",
+mapDesc:"انقر على النقاط لاكتشاف معلومات عن الأهرامات!",
+miniTitle:"لعبة الذاكرة",
+miniDesc:"حاول مطابقة الرموز الفرعونية!",
+memoryRestartBtn:"إعادة اللعب",
+quizTitle:"اختبار المغامرة",
+quizQuestion:"ما اسم أشهر هرم في الجيزة؟",
+quizBtn1:"هرم الأقصر", quizBtn2:"هرم سقارة", quizBtn3:"الهرم الأكبر"
+},
+en:{
+title:"Pyramids Adventures",
+desc:"Get ready to discover the secrets of the pyramids in a fun way!",
+puzzleTitle:"Puzzle Challenge",
+puzzleQuestion:"Which symbol opens the pharaoh's door?",
+puzzleBtn1:"☥", puzzleBtn2:"𓂀", puzzleBtn3:"𓆣",
+mapTitle:"Pyramids Map",
+mapDesc:"Click the points to discover pyramid info!",
+miniTitle:"Memory Game",
+miniDesc:"Try to match the pharaoh symbols!",
+memoryRestartBtn:"Restart",
+quizTitle:"Adventure Quiz",
+quizQuestion:"What is the most famous pyramid in Giza?",
+quizBtn1:"Luxor Pyramid", quizBtn2:"Saqqara Pyramid", quizBtn3:"The Great Pyramid"
+},
+fr:{
+title:"Aventures des Pyramides",
+desc:"Prépare-toi à découvrir les secrets des pyramides de manière amusante!",
+puzzleTitle:"Défi Puzzle",
+puzzleQuestion:"Quel symbole ouvre la porte du pharaon?",
+puzzleBtn1:"☥", puzzleBtn2:"𓂀", puzzleBtn3:"𓆣",
+mapTitle:"Carte des Pyramides",
+mapDesc:"Clique sur les points pour découvrir des infos sur les pyramides!",
+miniTitle:"Jeu de Mémoire",
+miniDesc:"Essaie de faire correspondre les symboles des pharaons!",
+memoryRestartBtn:"Recommencer",
+quizTitle:"Quiz Aventure",
+quizQuestion:"Quelle est la pyramide la plus célèbre à Gizeh?",
+quizBtn1:"Pyramide de Louxor", quizBtn2:"Pyramide de Saqqarah", quizBtn3:"La Grande Pyramide"
+}
+};
+
+const languageSelect=document.getElementById("language");
+languageSelect.value=localStorage.getItem("language")||"ar";
+
+function setLanguage(lang){
+localStorage.setItem("language",lang);
+document.getElementById("title").textContent=translations[lang].title;
+document.getElementById("desc").textContent=translations[lang].desc;
+document.getElementById("puzzleTitle").textContent=translations[lang].puzzleTitle;
+document.getElementById("puzzleQuestion").textContent=translations[lang].puzzleQuestion;
+document.getElementById("puzzleBtn1").textContent=translations[lang].puzzleBtn1;
+document.getElementById("puzzleBtn2").textContent=translations[lang].puzzleBtn2;
+document.getElementById("puzzleBtn3").textContent=translations[lang].puzzleBtn3;
+document.getElementById("mapTitle").textContent=translations[lang].mapTitle;
+document.getElementById("mapDesc").textContent=translations[lang].mapDesc;
+document.getElementById("miniTitle").textContent=translations[lang].miniTitle;
+document.getElementById("miniDesc").textContent=translations[lang].miniDesc;
+document.getElementById("memoryRestartBtn").textContent=translations[lang].memoryRestartBtn;
+document.getElementById("quizTitle").textContent=translations[lang].quizTitle;
+document.getElementById("quizQuestion").textContent=translations[lang].quizQuestion;
+document.getElementById("quizBtn1").textContent=translations[lang].quizBtn1;
+document.getElementById("quizBtn2").textContent=translations[lang].quizBtn2;
+document.getElementById("quizBtn3").textContent=translations[lang].quizBtn3;
+document.documentElement.lang=lang;
+document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
+}
+setLanguage(languageSelect.value);
+languageSelect.addEventListener("change",()=>{setLanguage(languageSelect.value);});
+</script>
+
+</body>
+</html>

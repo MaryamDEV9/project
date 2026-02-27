@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حضارة مصر</title>
+  <link rel="icon" type="image/png" href="../icon3.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-amber-100 to-yellow-200 min-h-screen text-amber-900">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-4 max-w-6xl mx-auto">
+    <h1 id="siteTitle" class="text-2xl font-bold">
+      حضارة مصر
+    </h1>
+
+    <nav>
+      <select id="language"
+        class="px-4 py-2 rounded-lg border border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-600">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="flex flex-col items-center justify-center text-center px-6 mt-20">
+    <h2 id="mainTitle" class="text-4xl md:text-5xl font-bold mb-6">
+      استكشفوا روائع الحضارة المصرية القديمة!
+    </h2>
+
+    <p id="description" class="text-lg md:text-xl max-w-2xl mb-10">
+      اكتشفوا أسرار الفراعنة، الأهرامات، والمعابد التي أبهرت العالم لآلاف السنين.
+    </p>
+
+    <button id="loginBtn"
+      class="bg-amber-800 text-white px-8 py-3 rounded-xl text-lg hover:bg-amber-900 transition focus:outline-none focus:ring-4 focus:ring-amber-400">
+      تسجيل الدخول
+    </button>
+
+    <button id="guestBtn"
+      class="mt-6 bg-gray-500 text-white px-6 py-3 rounded-xl text-lg hover:bg-gray-600 transition focus:outline-none focus:ring-4 focus:ring-gray-400">
+      جرب الآن
+    </button>
+  </main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const translations = {
+    ar: {
+      siteTitle: "حضارة مصر",
+      mainTitle: "استكشفوا روائع الحضارة المصرية القديمة!",
+      description: "اكتشفوا أسرار الفراعنة، الأهرامات، والمعابد التي أبهرت العالم لآلاف السنين.",
+      loginBtn: "تسجيل الدخول",
+      guestBtn: "جرب الآن"
+    },
+    en: {
+      siteTitle: "Egyptian Civilization",
+      mainTitle: "Discover the wonders of Ancient Egyptian Civilization!",
+      description: "Discover the secrets of the pharaohs, pyramids, and temples that amazed the world for thousands of years.",
+      loginBtn: "Login",
+      guestBtn: "Try Now"
+    },
+    fr: {
+      siteTitle: "Civilisation Égyptienne",
+      mainTitle: "Découvrez les merveilles de la civilisation égyptienne antique !",
+      description: "Découvrez les secrets des pharaons, des pyramides et des temples qui ont émerveillé le monde pendant des milliers d'années.",
+      loginBtn: "Connexion",
+      guestBtn: "Essayer"
+    }
+  };
+
+  const languageSelect = document.getElementById("language");
+  const siteTitle = document.getElementById("siteTitle");
+  const mainTitle = document.getElementById("mainTitle");
+  const description = document.getElementById("description");
+  const loginBtn = document.getElementById("loginBtn");
+  const guestBtn = document.getElementById("guestBtn");
+
+  function setLanguage(lang) {
+    siteTitle.textContent = translations[lang].siteTitle;
+    mainTitle.textContent = translations[lang].mainTitle;
+    description.textContent = translations[lang].description;
+    loginBtn.textContent = translations[lang].loginBtn;
+    guestBtn.textContent = translations[lang].guestBtn;
+
+    document.documentElement.lang = lang;
+
+    if (lang === "ar") {
+      document.documentElement.dir = "rtl";
+    } else {
+      document.documentElement.dir = "ltr";
+    }
+
+    document.title = translations[lang].siteTitle;
+  }
+
+  // تحميل اللغة المحفوظة
+  const savedLang = localStorage.getItem("language") || "ar";
+  languageSelect.value = savedLang;
+  setLanguage(savedLang);
+
+  // عند تغيير اللغة
+  languageSelect.addEventListener("change", function () {
+    const selectedLang = this.value;
+    localStorage.setItem("language", selectedLang);
+    setLanguage(selectedLang);
+  });
+
+  // زر تجربة الزائر
+  guestBtn.addEventListener("click", function () {
+    const guestUser = { username: "زائر", email: "", password: "" };
+    localStorage.setItem("currentUser", JSON.stringify(guestUser));
+    window.location.href = "../home_page/home.html";
+  });
+
+  // زر تسجيل الدخول
+  loginBtn.addEventListener("click", function () {
+    window.location.href = "../log-in_page/log-in_page.html";
+  });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلات مصر</title>
+  <link rel="icon" type="image/png" href="../icon3.png">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-amber-50">
+
+<!-- Navbar -->
+<header class="flex justify-between items-center p-4 bg-amber-800 text-white sticky top-0">
+  <h1 id="siteTitle" class="text-xl font-bold">رحلات مصر</h1>
+
+  <nav class="flex items-center gap-3">
+
+    <!-- اللغة -->
+    <select id="language" class="rounded px-2 py-1 text-black hidden">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+
+    <!-- نوع الزائر -->
+    <select id="visitorType" class="rounded px-2 py-1 text-black">
+      <option value="egyptian" id="egypt">مصري</option>
+      <option value="foreigner" id="unegypt">أجنبي</option>
+    </select>
+
+    <button onclick="window.location.href='../home_page/home.html'"
+      class="bg-amber-500 px-3 py-1 rounded hover:bg-amber-600" id="home">
+      الرئيسية
+    </button>
+
+  </nav>
+</header>
+
+<!-- Main -->
+<main class="px-6 py-8 max-w-7xl mx-auto">
+
+  <h2 id="chooseProvinceTitle" class="text-2xl font-bold mb-6">
+    اختر المحافظة
+  </h2>
+
+  <!-- أزرار المحافظات -->
+  <div id="provinceButtons" class="flex flex-wrap gap-3 mb-8"></div>
+
+  <!-- الكروت -->
+  <section id="places" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></section>
+
+</main>
+
+<footer class="bg-amber-800 text-white p-4 mt-8 text-center">
+  &copy; 2026 حضارة مصر
+</footer>
+
+<script>
+// اللغة الحالية
+let currentLang = localStorage.getItem("language") || "ar";
+let currentProvince = null;
+
+// النصوص حسب اللغة
+const translations = {
+  ar: {
+    siteTitle: "رحلات مصر",
+    chooseProvince: "اختر المحافظة",
+    ticket: "سعر الدخول",
+    map: "عرض على الخريطة",
+    home: "الرئيسية",
+    visitor: { egyptian: "مصري", foreigner: "أجنبي" }
+  },
+  en: {
+    siteTitle: "Egypt Trips",
+    chooseProvince: "Choose Province",
+    ticket: "Ticket Price",
+    map: "View on Map",
+    home: "Home",
+    visitor: { egyptian: "Egyptian", foreigner: "Foreigner" }
+  },
+  fr: {
+    siteTitle: "Voyages en Égypte",
+    chooseProvince: "Choisir la province",
+    ticket: "Prix du billet",
+    map: "Voir sur la carte",
+    home: "Accueil",
+    visitor: { egyptian: "Égyptien", foreigner: "Étranger" }
+  }
+};
+
+// بيانات الأماكن
+const placesData = [
+  {
+    province: { ar: "القاهرة", en: "Cairo", fr: "Le Caire" },
+    places: [
+      {
+        name: { ar: "المتحف المصري", en: "Egyptian Museum", fr: "Musée Égyptien" },
+        price: { egyptian: "200 جنيه", foreigner: "18$" },
+        location: "https://maps.app.goo.gl/x1fFbgFRgXQoSsWV6",
+        img: "../2802593_0.jpg"
+      },
+      {
+        name: { ar: "قلعة صلاح الدين الايوبي", en: "Saladin Castle", fr: "Château de Saladin" },
+        price: { egyptian: "60 جنيه", foreigner: "9$" },
+        location: "https://maps.app.goo.gl/6dchwLWv3DpiUm5r5",
+        img: "../salah.jpg"
+      },
+      {
+        name: { ar: "شارع المعز لدين الله الفاطمي", en: "Al-Muizz Street", fr: "Rue Al-Muizz" },
+        price: { egyptian: "مجاني", foreigner: "for free" },
+        location: "https://maps.app.goo.gl/LYomc5DdSwowZkcT6",
+        img: "../2224766921678008996.jpg"
+      },
+      {
+        name: { ar: "المتحف المصري بالتحرير", en: "The Egyptian Museum in Tahrir", fr: "Le musée égyptien de Tahrir" },
+        price: { egyptian: "30 جنيهاً (الطلاب 10)", foreigner: "8$" },
+        location: "https://maps.app.goo.gl/b8JSVc5A7FituEWj6",
+        img: "../tahrir.jpg"
+      },
+      {
+        name: { ar: "المتحف القومي للحضارة المصرية (بالفسطاط)", en: "The National Museum of Egyptian Civilization (in Fustat)", fr: "Le Musée national de la civilisation égyptienne (à Fustat)" },
+        price: { egyptian: "60 جنيهاً (الطلاب 30)", foreigner: "10$" },
+        location: "https://maps.app.goo.gl/KqZmZk9R1gDv1KQb7",
+        img: "../19_2021-637535102014213088-421.jpg"
+      }
+    ]
+  },
+  {
+    province: { ar: "الجيزة", en: "Giza", fr: "Gizeh" },
+    places: [
+      {
+        name: { ar: "أهرامات الجيزة", en: "Giza Pyramids", fr: "Pyramides de Gizeh" },
+        price: { egyptian: "60 جنيهًا (30 جنيهًا للطلاب)", foreigner: "22$" },
+        location: "https://maps.app.goo.gl/J2VY2khCzdDBdFp47",
+        img: "../Egypt Pyramids Photos (31).jpg"
+      },
+      {
+        name: { ar: "متحف ممفيس", en:"Memphis Museum", fr:"Musée de Memphis" },
+        price: { egyptian: "200 جنيه", foreigner: "$10" },
+        location: "https://maps.app.goo.gl/CKxttPHZmq6CJDFg8",
+        img: "../127925-متحف-ممفيس.webp"
+      },
+      {
+        name: { ar: "القرية الفرعونية", en:"Pharaonic village", fr:"Village pharaonique" },
+        price: { egyptian: "150 جنيهاً", foreigner: "$20" },
+        location: "https://maps.app.goo.gl/iDDjpfZLTy8i21AZA",
+        img: "../2021_7_19_2_10_46_194.jpg"
+      }
+    ]
+  }
+];
+
+// عناصر DOM
+const languageSelect = document.getElementById("language");
+const visitorTypeSelect = document.getElementById("visitorType");
+const homeBtn = document.getElementById("home");
+
+// تطبيق الترجمة
+function applyTranslation() {
+  document.getElementById("siteTitle").innerText = translations[currentLang].siteTitle;
+  document.getElementById("chooseProvinceTitle").innerText = translations[currentLang].chooseProvince;
+  homeBtn.innerText = translations[currentLang].home;
+
+  // تحديث نص الزائرين
+  visitorTypeSelect.options[0].text = translations[currentLang].visitor.egyptian;
+  visitorTypeSelect.options[1].text = translations[currentLang].visitor.foreigner;
+
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+}
+
+// إنشاء أزرار المحافظات
+function generateProvinceButtons() {
+  const container = document.getElementById("provinceButtons");
+  container.innerHTML = "";
+
+  placesData.forEach(p => {
+    const btn = document.createElement("button");
+    btn.className = "px-4 py-2 bg-amber-200 rounded hover:bg-amber-300";
+    btn.innerText = p.province[currentLang];
+
+    btn.onclick = () => {
+      currentProvince = p;
+      renderPlaces();
+    };
+
+    container.appendChild(btn);
+  });
+}
+
+// عرض الأماكن
+function renderPlaces() {
+  const container = document.getElementById("places");
+  container.innerHTML = "";
+
+  if (!currentProvince) return;
+
+  const visitorType = visitorTypeSelect.value;
+
+  currentProvince.places.forEach(place => {
+    const card = document.createElement("div");
+    card.className = "bg-white shadow-lg rounded-lg overflow-hidden";
+
+    card.innerHTML = `
+      <img src="${place.img}" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-bold text-lg mb-2">${place.name[currentLang]}</h3>
+        <p class="text-sm mb-2">
+          ${translations[currentLang].ticket}: ${place.price[visitorType]} 
+        </p>
+        <a href="${place.location}" target="_blank" class="text-amber-700 underline">
+          ${translations[currentLang].map}
+        </a>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+// حدث تغيير اللغة
+languageSelect.addEventListener("change", function() {
+  currentLang = this.value;
+  localStorage.setItem("language", currentLang);
+  applyTranslation();
+  generateProvinceButtons();
+  renderPlaces();
+});
+
+// حدث تغيير نوع الزائر
+visitorTypeSelect.addEventListener("change", renderPlaces);
+
+// تشغيل أولي
+applyTranslation();
+generateProvinceButtons();
+
+
+
+
+</script>
+
+</body>
+</html>
